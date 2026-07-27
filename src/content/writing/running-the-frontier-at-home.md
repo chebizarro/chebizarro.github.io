@@ -54,7 +54,7 @@ not a tech demo that grinds out a token while you make coffee.
 | Llama 3.3 70B (dense) | 70B / 70B | ~40 GB @ Q4 | 2× RTX 3090 24GB; 1× RTX A6000 48GB; 2× Tesla P40 (slow but solvent); 64 GB+ M-series Mac | ~$4k-$10k |
 | Gemma 4 31B / 26B-MoE (Apr 2026) | 31B dense · 26B / 3.8B | BF16 on one H100; ~16–19 GB @ Q4 | 1× RTX 3090 / 4090 24GB; RTX 5060 Ti 16GB (MoE); 2× Tesla P40 24GB; 32 GB M-series Mac | ~$1k–$4k |
 | Qwen3.6 35B-A3B / 27B (Apr 2026) | 35B / 3B · 27B dense | 23 GB · 18 GB @ Q4 | 1× RTX 3090 / 4090 / 5090; 2× Tesla P40; RTX PRO 6000 hits 160–240 tok/s with MTP | ~$1k–$4k |
-| gpt-oss-20b (2025) | 21B / 3.6B | ~15–16 GB | RTX 5060 Ti 16GB (111 tok/s); RTX 3090 (161); RTX 4090 (225); RX 7900 XT; any 16 GB M-series laptop | ~$$1.5K-$3k |
+| gpt-oss-20b (2025) | 21B / 3.6B | ~15–16 GB | RTX 5060 Ti 16GB (111 tok/s); RTX 3090 (161); RTX 4090 (225); RX 7900 XT; any 16 GB M-series laptop | ~$1.5K-$3k |
 
 What those numbers feel like in practice, from people who've done it:
 a 4× H200 box runs Kimi K2's 2-bit quant at [35–45 tok/s](https://hackmd.io/msiciwuST9mn3sgSPSyENw) —
