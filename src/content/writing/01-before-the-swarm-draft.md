@@ -91,8 +91,6 @@ But first I did something genuinely stupid.
 
 Everything so far — the crypto, the parsing, the relay plumbing — had at least been *normal* systems programming. The obvious next move was to consolidate, be sensible, build the application. Instead, I decided the real test would be to take the most beloved concurrency model of the modern era — Go's goroutines and channels — and re-implement it from scratch. In C11. With the machine as co-conspirator.
 
-And then — this is the part I struggle to explain to sensible people — when that somehow *worked*, I went back out and did an encore: a full fiber implementation on top, in case the first act had left any doubt about my judgment — or lack of.
-
 They say when you meet a bear in the woods, you should never try running away from it.
 
 Nobody ever said anything about the other direction.
