@@ -1,13 +1,13 @@
 ---
 title: "Before the Swarm"
-description: "Part one of a series on GNostr, vibe-coding, and finding out where the machines break"
+description: "Part one of a series on Nostrc, vibe-coding, and finding out where the machines break"
 date: "2026-07-24"
 tags: ["nostr", "GNOME", "vibe-coding", "llm"]
 heroImage: "/images/01-before-the-swarm.png"
 ogImage: "/og-images/01-before-the-swarm-og.png"
 ---
 
-It's somewhere past two in the morning and I'm reading the OpenSSL documentation for a function that doesn't exist.
+It's somewhere past two in the morning and I'm frantically scanning the OpenSSL documentation for a function that doesn't exist.
 
 It existed once. That's the maddening part. The model had produced it with total confidence — clean signature, sensible arguments, error handling and all — and the linker had responded with the software equivalent of a blank stare. `undefined reference`. I go digging and eventually find it, not in the documentation but in a changelog: deprecated in 1.1.0, taken out behind the shed in 3.0. The thing had been dead for years. The model spoke of it in the present tense, warmly, the way you might speak of a friend you hadn't heard had passed.
 
@@ -17,7 +17,7 @@ Several weeks earlier (I'm not sure precisely how many), this had all seemed lik
 
 ## The experiment
 
-[Nostrc](https://github.com/chebizarro/nostrc) didn't start as a product. It started as a question, and not the question everyone else was asking. By then any fool with a free tier could see that an LLM could write code — it could scaffold your React app, it could explain your regex back to you, it could produce CRUD until the cows came home. That was established. The interesting question was the other one: *where does it break?*
+[Nostrc](https://github.com/chebizarro/nostrc) didn't start as a product. It started as a question, and not the question any sane person should have been asking. By then any fool with a free tier could see that an LLM could write code — it could scaffold your React app, it could explain your regex back to you, it could produce CRUD until the cows came home. That was established. The interesting question was the other one: *where does it break?*
 
 So the project had two goals, and it's fair to say the combination was deliberately reckless. The first was to bring the primitives of the Nostr protocol to the GNOME desktop — properly, natively, as infrastructure other applications could depend on, not another Electron app wearing a GTK costume. The second was to lean on AI-assisted development as hard as it would go, and keep leaning until something gave.
 
@@ -25,13 +25,13 @@ A word on each, because the choice of battlefield matters.
 
 The Nostr protocol, for the uninitiated, is a decentralized protocol that is simple in spirit and sharp in implementation: events, signatures, relays, subscriptions. Identity isn't a username in someone's database, it's a keypair — your public key *is* you, cryptographically, which has the pleasing side effect that no one can deplatform you and the less pleasing one that there is no "Forgot Password" link when you make a complete and utter balls-up of it. Building an SDK for it means living inside WebSockets, deterministic serialization, and elliptic-curve cryptography whether you like it or not.
 
-I'd been put onto the protocol by Jamie King, an independent filmmaker you might know from his *Steal This Film* work, a man with a long and distinguished record of annoying the right people, during an anticensorship project we worked on together. So the sovereign-tech case had my sympathies from the start; I'd spent enough years around activists to know what it costs when your identity lives in someone else's database. But honesty compels me to admit the appeal wasn't only political. Nostr was so radically different from everything else on offer that it amounted to vast greenfields: no incumbents, no gatekeepers, no permission slips — a protocol where anyone with an idea could simply build the thing and find out. It was a playground for just about any idea you could think of, and I could think of quite a few.
+I'd been put onto the protocol by Jamie King, an independent filmmaker you might know from his *Steal This Film* work, a man with a long and distinguished record of annoying the right people, as part of an anticensorship project we worked on together. So the sovereign-tech case had my sympathies from the start; I'd spent enough years around activists to know what it costs when your identity lives in someone else's database. But honesty compels me to admit the appeal wasn't only political. Nostr was so radically different from everything else on offer that it amounted to vast greenfields: no incumbents, no gatekeepers, no permission slips — a protocol where anyone with an idea could simply build the thing and find out. "You can just do things" is a common sentiment that abounds in the Nostr feed. It was a playground for just about any idea you could think of, and I could think of quite a few.
 
 GNOME, meanwhile, is not just a toolkit but an ecosystem — GObject, signals, main loops, introspection, a whole civilization of conventions — and deep integration meant playing by its rules rather than squatting on top of it. Integration is harder than features. Anyone can build a standalone client. Primitives that other software depends on are a different sport.
 
 If vibe-coding was real, it should survive that. That was the hypothesis, stated with the arrogance the era demanded: push until it breaks, or until I do.
 
-## Copy, paste, pray
+![Copy, paste, pray](/images/copy-paste-pray.png)
 
 The workflow, in the beginning, would embarrass a medieval scribe.
 
@@ -41,7 +41,7 @@ Dan Shapiro would later rank the levels of AI-assisted development on a ladder r
 
 This was before IDE integration, before agents, before CLAUDE.md or any of the conveniences that now let a model hold a project in its head between sessions. There was no state. There was only the context window, and the context window was small, and everything outside it simply ceased to exist. The model was a brilliant amnesiac in a locked room, and I was passing notes under the door.
 
-The amnesiac, I should add, was not a fixed quantity. I'd started this whole journey back in ChatGPT's version-3 era and worked through every successor as it shipped — until RepoPrompt eventually introduced me to running several models at once, and model monogamy went the way of most of my engineering principles. Which meant my collaborator kept changing underneath me: lurching forward between versions, occasionally lurching backward, like a colleague replaced overnight by a slightly different twin — sometimes sharper, sometimes inexplicably concussed, never announced. There's a second, unwritten story threaded through this one — the same project, the same developer, and a procession of minds of varying wattage passing through the codebase — as the git log tracks every one of them. But that's for another time.
+The amnesiac, I should add, was not a fixed quantity. I'd started this whole journey back in ChatGPT's GPT-3 era and worked through every successor as it shipped — until [Repo Prompt](https://repoprompt.com/) eventually introduced me to running several models at once, and model monogamy went the way of most of my engineering principles. Which meant my collaborator kept changing underneath me: lurching forward between versions, occasionally lurching backward, like a colleague replaced overnight by a slightly different twin — sometimes sharper, sometimes inexplicably concussed, never announced. There's a second, unwritten story threaded through this one — the same project, the same developer, and a procession of minds of varying wattage passing through the codebase — as the git log tracks every one of them. But that's for another time.
 
 The amnesia had consequences beyond the obvious. Ask for a struct on Monday and it's `gnostr_event`; ask for a related function fifteen messages later and it's cheerfully operating on `nostr_event_t`, a thing it just invented, which is almost — *almost* — the same. Functions renamed in a refactor would reappear under their old names like zomebies, lurching erratically through the codebase in search of brains. I'd end up with duplicate structs, shadowed functions, two subtly different versions of the same abstraction courteously disagreeing about who owned what memory. Not because the model was incoherent. Because it was forgetful, and continuity was my job — I just didn't know that yet.
 
@@ -67,7 +67,7 @@ So: port Nostr's key generation and signing — secp256k1, Schnorr signatures �
 
 The breakthrough — and I want to be precise here, because this is the moment the whole project turned — wasn't in the implementation. It was in the tests.
 
-I fed the model canonical vecotrs: known private keys and their public keys, real event payloads, signatures verified against live relays. And I asked it for exhaustive unit tests. It produced them with the tirelessness of a machine that has never once been bored — edge cases, malformed inputs, corrupted keys, boundary conditions, invalid signatures, repeated signing runs. Coverage more thorough than most humans would bother with, because most humans have somewhere to be.
+I fed the model canonical vectors: known private keys and their public keys, real event payloads, signatures verified against live relays. And I asked it for exhaustive unit tests. It produced them with the tirelessness of a machine that has never once been bored — edge cases, malformed inputs, corrupted keys, boundary conditions, invalid signatures, repeated signing runs. Coverage more thorough than most humans would bother with, because most humans have somewhere to be.
 
 Notice the shape of that collaboration. The model was not trusted to write the crypto. It was trusted to *prove* it — to multiply verification around a core that human hands had checked against reality. Cryptography fails silently, which is worse than crashing; the only honest response is overwhelming evidence. The machine turned out to be a superb engine for exactly that.
 
