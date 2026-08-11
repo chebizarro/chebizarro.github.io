@@ -1,0 +1,257 @@
+<!doctype html><html lang=en><head><meta charset=utf8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>nostr-bench · Phase 1 results</title>
+<style>
+:root{--surface-1:#fcfcfb;--surface-2:#f4f4f1;--text-primary:#0b0b0b;--text-secondary:#52514e;--muted:#8a8a84;
+--series-1:#2a78d6;--series-2:#eb6834;--line:#e3e2dd;--muted-fill:#efeeea;--grid:#ecebe6;--pos:#008300;--neg:#e34948;}
+:root[data-theme=dark]{--surface-1:#1a1a19;--surface-2:#232322;--text-primary:#fff;--text-secondary:#c3c2b7;--muted:#8f8e86;
+--series-1:#3987e5;--series-2:#d95926;--line:#333;--muted-fill:#2a2a28;--grid:#2b2b29;--pos:#33a852;--neg:#e66767;}
+*{box-sizing:border-box}body{margin:0;background:var(--surface-2);color:var(--text-primary);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:24px;margin:0 0 2px}.sub{color:var(--text-secondary);margin:0 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px}
+.kpi{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:19px;font-weight:650;margin-top:3px}.kpi .d{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px;margin:16px 0}
+.card h2{font-size:15px;margin:0 0 4px}.card p.note{color:var(--text-secondary);font-size:13px;margin:0 0 10px}
+.chart{width:100%;height:auto}
+.bl{fill:var(--text-secondary);font-size:12px}.vl{fill:var(--text-primary);font-size:12px;font-weight:600}
+.sl{fill:var(--text-secondary);font-size:11px}.ax{fill:var(--muted);font-size:11px}.axt{fill:var(--text-secondary);font-size:12px}
+.grid{stroke:var(--grid);stroke-width:1}
+rect.loc{stroke:var(--text-primary);stroke-opacity:.28;stroke-width:1.5}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface-1);cursor:pointer;color:var(--text-secondary);font-weight:600;text-align:right;user-select:none}
+th:first-child,td.m,td:nth-child(2){text-align:left}td.m{font-weight:600}
+td.num.strong{font-weight:700}.pos{color:var(--pos)}.neg{color:var(--neg)}.miss{color:var(--muted)}
+.legend{font-size:12px;color:var(--text-secondary);margin:2px 0 0}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;margin:0 4px 0 10px}
+.toggle{float:right;font-size:12px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-secondary);
+border-radius:8px;padding:5px 10px;cursor:pointer}
+.tablewrap{overflow-x:auto}
+.foot{color:var(--muted);font-size:12px;margin-top:18px}
+</style></head><body>
+<div class=wrap>
+<button class=toggle onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme=='dark'?'light':'dark'">◑ theme</button>
+<h1>nostr-bench — Phases 1–3</h1>
+<p class=sub>12 models (incl. Kimi K3) × 4 suites × 2 tiers, n=3 · + agent harness + Repo Prompt CE orchestration & planner sweep · median of 3 reps · via OpenRouter · 2026-08-11</p>
+
+<div class=kpis>
+<div class=kpi><div class=k>Best accuracy (cloud)</div><div class=v>kimi-k3</div><div class=d>mean 91.7 / 100</div></div>
+<div class=kpi><div class=k>Best bang-for-buck</div><div class=v>deepseek-v4-flash</div><div class=d>mean 85.4 at $0.0017/run</div></div>
+<div class=kpi><div class=k>Best local (≤24 GB)</div><div class=v>gemma-4-31b-it</div><div class=d>mean 79.5 · runs on a P40</div></div>
+<div class=kpi><div class=k>Total cost · both phases</div><div class=v>$6.77</div><div class=d>421 runs</div></div>
+</div>
+
+<div class=card>
+<h2>Mean accuracy by model</h2>
+<p class=note>Mean of all four suites (0–100). ◆ / outlined bar = runs locally on ≤24 GB (your P40 rig).</p>
+<svg viewBox="0 0 760 380" class="chart" role="img" aria-label="Mean accuracy by model"><g class="row">
+  <text x="222" y="25" text-anchor="end" class="bl">kimi-k3</text>
+  <rect x="230" y="14" width="458.5" height="16" rx="4" fill="var(--series-1)" class=""><title>kimi-k3: mean 91.7 (range 71.4–100.0)</title></rect>
+  <line x1="587.0" y1="22" x2="730.0" y2="22" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="587.0" y1="18" x2="587.0" y2="26" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="18" x2="730.0" y2="26" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="694.5" y="25" class="vl">91.7</text>
+</g><g class="row">
+  <text x="222" y="55" text-anchor="end" class="bl">kimi-k2.6</text>
+  <rect x="230" y="44" width="456.5" height="16" rx="4" fill="var(--series-1)" class=""><title>kimi-k2.6: mean 91.3 (range 51.0–100.0)</title></rect>
+  <line x1="485.0" y1="52" x2="730.0" y2="52" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="485.0" y1="48" x2="485.0" y2="56" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="48" x2="730.0" y2="56" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="692.5" y="55" class="vl">91.3</text>
+</g><g class="row">
+  <text x="222" y="85" text-anchor="end" class="bl">deepseek-v4-flash</text>
+  <rect x="230" y="74" width="427.0" height="16" rx="4" fill="var(--series-1)" class=""><title>deepseek-v4-flash: mean 85.4 (range 57.1–100.0)</title></rect>
+  <line x1="515.5" y1="82" x2="730.0" y2="82" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="515.5" y1="78" x2="515.5" y2="86" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="78" x2="730.0" y2="86" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="663.0" y="85" class="vl">85.4</text>
+</g><g class="row">
+  <text x="222" y="115" text-anchor="end" class="bl">deepseek-v4-pro</text>
+  <rect x="230" y="104" width="423.5" height="16" rx="4" fill="var(--series-1)" class=""><title>deepseek-v4-pro: mean 84.7 (range 64.3–100.0)</title></rect>
+  <line x1="551.5" y1="112" x2="730.0" y2="112" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="551.5" y1="108" x2="551.5" y2="116" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="108" x2="730.0" y2="116" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="659.5" y="115" class="vl">84.7</text>
+</g><g class="row">
+  <text x="222" y="145" text-anchor="end" class="bl">glm-5.2</text>
+  <rect x="230" y="134" width="416.5" height="16" rx="4" fill="var(--series-1)" class=""><title>glm-5.2: mean 83.3 (range 7.1–100.0)</title></rect>
+  <line x1="265.5" y1="142" x2="730.0" y2="142" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="265.5" y1="138" x2="265.5" y2="146" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="138" x2="730.0" y2="146" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="652.5" y="145" class="vl">83.3</text>
+</g><g class="row">
+  <text x="222" y="175" text-anchor="end" class="bl">gemma-4-31b-it</text>
+  <rect x="230" y="164" width="397.5" height="16" rx="4" fill="var(--series-1)" class="loc"><title>gemma-4-31b-it: mean 79.5 (range 45.7–100.0)</title></rect>
+  <line x1="458.5" y1="172" x2="730.0" y2="172" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="458.5" y1="168" x2="458.5" y2="176" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="168" x2="730.0" y2="176" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="633.5" y="175" class="vl">79.5 ◆</text>
+</g><g class="row">
+  <text x="222" y="205" text-anchor="end" class="bl">qwen3.5-397b-a17b</text>
+  <rect x="230" y="194" width="375.0" height="16" rx="4" fill="var(--series-1)" class=""><title>qwen3.5-397b-a17b: mean 75.0 (range 42.9–100.0)</title></rect>
+  <line x1="444.5" y1="202" x2="730.0" y2="202" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="444.5" y1="198" x2="444.5" y2="206" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="198" x2="730.0" y2="206" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="611.0" y="205" class="vl">75.0</text>
+</g><g class="row">
+  <text x="222" y="235" text-anchor="end" class="bl">qwen3.6-35b-a3b</text>
+  <rect x="230" y="224" width="347.5" height="16" rx="4" fill="var(--series-1)" class="loc"><title>qwen3.6-35b-a3b: mean 69.5 (range 21.4–100.0)</title></rect>
+  <line x1="337.0" y1="232" x2="730.0" y2="232" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="337.0" y1="228" x2="337.0" y2="236" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="228" x2="730.0" y2="236" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="583.5" y="235" class="vl">69.5 ◆</text>
+</g><g class="row">
+  <text x="222" y="265" text-anchor="end" class="bl">muse-glimmer-30b</text>
+  <rect x="230" y="254" width="312.0" height="16" rx="4" fill="var(--series-1)" class="loc"><title>muse-glimmer-30b: mean 62.4 (range 0.0–100.0)</title></rect>
+  <line x1="230.0" y1="262" x2="730.0" y2="262" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="230.0" y1="258" x2="230.0" y2="266" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="258" x2="730.0" y2="266" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="548.0" y="265" class="vl">62.4 ◆</text>
+</g><g class="row">
+  <text x="222" y="295" text-anchor="end" class="bl">gpt-oss-120b</text>
+  <rect x="230" y="284" width="283.5" height="16" rx="4" fill="var(--series-1)" class=""><title>gpt-oss-120b: mean 56.7 (range 0.0–100.0)</title></rect>
+  <line x1="230.0" y1="292" x2="730.0" y2="292" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="230.0" y1="288" x2="230.0" y2="296" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="730.0" y1="288" x2="730.0" y2="296" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="519.5" y="295" class="vl">56.7</text>
+</g><g class="row">
+  <text x="222" y="325" text-anchor="end" class="bl">gpt-oss-20b</text>
+  <rect x="230" y="314" width="166.5" height="16" rx="4" fill="var(--series-1)" class="loc"><title>gpt-oss-20b: mean 33.3 (range 0.0–87.5)</title></rect>
+  <line x1="230.0" y1="322" x2="667.5" y2="322" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="230.0" y1="318" x2="230.0" y2="326" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="667.5" y1="318" x2="667.5" y2="326" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="402.5" y="325" class="vl">33.3 ◆</text>
+</g><g class="row">
+  <text x="222" y="355" text-anchor="end" class="bl">llama-3.3-70b-instruct</text>
+  <rect x="230" y="344" width="129.5" height="16" rx="4" fill="var(--series-1)" class=""><title>llama-3.3-70b-instruct: mean 25.9 (range 0.0–64.3)</title></rect>
+  <line x1="230.0" y1="352" x2="551.5" y2="352" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="230.0" y1="348" x2="230.0" y2="356" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/><line x1="551.5" y1="348" x2="551.5" y2="356" stroke="var(--text-secondary)" stroke-width="1.5" opacity="0.5"/>
+  <text x="365.5" y="355" class="vl">25.9</text>
+</g></svg>
+</div>
+
+<div class=card>
+<h2>Phase 2 — does an agent harness change the ranking?</h2>
+<p class=note>Code tasks only (N1 implement + N2 debug, both tiers). <span class=sw style="background:var(--series-2)"></span>one-shot → <span class=sw style="background:var(--series-1)"></span>agent (4-tool loop, runs the visible tests as feedback). Δ = agent − one-shot. Sorted by agent score. ▪ = runs on ≤24 GB.</p>
+<svg viewBox="0 0 760 386" class="chart" role="img" aria-label="One-shot vs agent on code tasks"><text x="170" y="16" class="ax" text-anchor="middle">0</text><line x1="170" y1="22" x2="170" y2="378" class="grid"/><text x="300" y="16" class="ax" text-anchor="middle">25</text><line x1="300" y1="22" x2="300" y2="378" class="grid"/><text x="430" y="16" class="ax" text-anchor="middle">50</text><line x1="430" y1="22" x2="430" y2="378" class="grid"/><text x="560" y="16" class="ax" text-anchor="middle">75</text><line x1="560" y1="22" x2="560" y2="378" class="grid"/><text x="690" y="16" class="ax" text-anchor="middle">100</text><line x1="690" y1="22" x2="690" y2="378" class="grid"/><g>
+  <text x="160" y="34" text-anchor="end" class="bl">kimi-k3</text>
+  <line x1="647" y1="30" x2="684" y2="30" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="647" cy="30" r="5.5" fill="var(--series-2)"><title>kimi-k3 one-shot: 91.7</title></circle>
+  <circle cx="684" cy="30" r="5.5" fill="var(--series-1)"><title>kimi-k3 agent: 98.8</title></circle>
+  <text x="700" y="34" class="vl" fill="var(--pos)">+7.1</text>
+</g><g>
+  <text x="160" y="66" text-anchor="end" class="bl">glm-5.2</text>
+  <line x1="603" y1="62" x2="683" y2="62" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="603" cy="62" r="5.5" fill="var(--series-2)"><title>glm-5.2 one-shot: 83.3</title></circle>
+  <circle cx="683" cy="62" r="5.5" fill="var(--series-1)"><title>glm-5.2 agent: 98.6</title></circle>
+  <text x="700" y="66" class="vl" fill="var(--pos)">+15.3</text>
+</g><g>
+  <text x="160" y="98" text-anchor="end" class="bl">deepseek-v4-flash</text>
+  <line x1="626" y1="94" x2="628" y2="94" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="626" cy="94" r="5.5" fill="var(--series-2)"><title>deepseek-v4-flash one-shot: 87.6</title></circle>
+  <circle cx="628" cy="94" r="5.5" fill="var(--series-1)"><title>deepseek-v4-flash agent: 88.1</title></circle>
+  <text x="700" y="98" class="vl" fill="var(--pos)">+0.5</text>
+</g><g>
+  <text x="160" y="130" text-anchor="end" class="bl">gpt-oss-120b</text>
+  <line x1="322" y1="126" x2="616" y2="126" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="322" cy="126" r="5.5" fill="var(--series-2)"><title>gpt-oss-120b one-shot: 29.2</title></circle>
+  <circle cx="616" cy="126" r="5.5" fill="var(--series-1)"><title>gpt-oss-120b agent: 85.7</title></circle>
+  <text x="700" y="130" class="vl" fill="var(--pos)">+56.5</text>
+</g><g>
+  <text x="160" y="162" text-anchor="end" class="bl">muse-glimmer-30b ▪</text>
+  <line x1="362" y1="158" x2="583" y2="158" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="362" cy="158" r="5.5" fill="var(--series-2)"><title>muse-glimmer-30b one-shot: 36.9</title></circle>
+  <circle cx="583" cy="158" r="5.5" fill="var(--series-1)"><title>muse-glimmer-30b agent: 79.5</title></circle>
+  <text x="700" y="162" class="vl" fill="var(--pos)">+42.6</text>
+</g><g>
+  <text x="160" y="194" text-anchor="end" class="bl">kimi-k2.6</text>
+  <line x1="670" y1="190" x2="522" y2="190" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="670" cy="190" r="5.5" fill="var(--series-2)"><title>kimi-k2.6 one-shot: 96.1</title></circle>
+  <circle cx="522" cy="190" r="5.5" fill="var(--series-1)"><title>kimi-k2.6 agent: 67.6</title></circle>
+  <text x="700" y="194" class="vl" fill="var(--neg)">-28.5</text>
+</g><g>
+  <text x="160" y="226" text-anchor="end" class="bl">deepseek-v4-pro</text>
+  <line x1="613" y1="222" x2="487" y2="222" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="613" cy="222" r="5.5" fill="var(--series-2)"><title>deepseek-v4-pro one-shot: 85.1</title></circle>
+  <circle cx="487" cy="222" r="5.5" fill="var(--series-1)"><title>deepseek-v4-pro agent: 60.9</title></circle>
+  <text x="700" y="226" class="vl" fill="var(--neg)">-24.2</text>
+</g><g>
+  <text x="160" y="258" text-anchor="end" class="bl">gpt-oss-20b ▪</text>
+  <line x1="192" y1="254" x2="446" y2="254" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="192" cy="254" r="5.5" fill="var(--series-2)"><title>gpt-oss-20b one-shot: 4.2</title></circle>
+  <circle cx="446" cy="254" r="5.5" fill="var(--series-1)"><title>gpt-oss-20b agent: 53.0</title></circle>
+  <text x="700" y="258" class="vl" fill="var(--pos)">+48.8</text>
+</g><g>
+  <text x="160" y="290" text-anchor="end" class="bl">gemma-4-31b-it ▪</text>
+  <line x1="522" y1="286" x2="414" y2="286" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="522" cy="286" r="5.5" fill="var(--series-2)"><title>gemma-4-31b-it one-shot: 67.7</title></circle>
+  <circle cx="414" cy="286" r="5.5" fill="var(--series-1)"><title>gemma-4-31b-it agent: 47.0</title></circle>
+  <text x="700" y="290" class="vl" fill="var(--neg)">-20.7</text>
+</g><g>
+  <text x="160" y="322" text-anchor="end" class="bl">qwen3.5-397b-a17b</text>
+  <line x1="513" y1="318" x2="351" y2="318" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="513" cy="318" r="5.5" fill="var(--series-2)"><title>qwen3.5-397b-a17b one-shot: 66.0</title></circle>
+  <circle cx="351" cy="318" r="5.5" fill="var(--series-1)"><title>qwen3.5-397b-a17b agent: 34.9</title></circle>
+  <text x="700" y="322" class="vl" fill="var(--neg)">-31.1</text>
+</g><g>
+  <text x="160" y="354" text-anchor="end" class="bl">qwen3.6-35b-a3b ▪</text>
+  <line x1="420" y1="350" x2="282" y2="350" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="420" cy="350" r="5.5" fill="var(--series-2)"><title>qwen3.6-35b-a3b one-shot: 48.0</title></circle>
+  <circle cx="282" cy="350" r="5.5" fill="var(--series-1)"><title>qwen3.6-35b-a3b agent: 21.6</title></circle>
+  <text x="700" y="354" class="vl" fill="var(--neg)">-26.4</text>
+</g></svg>
+<p class=note style="margin-top:8px">The harness is an <b>equalizer</b>: models that can't one-shot hard code (gpt-oss-20b/120b, muse-glimmer) leap +50–65 when they can iterate against tests, while models that already one-shot well (kimi, deepseek) slip a little as the multi-turn loop adds under-scoping. qwen models mostly decline to drive the loop (call done early). Agent runs are noisier than one-shot (see the wide spreads); n=3, treat small gaps as ties.</p>
+</div>
+
+<div class=card>
+<h2>Phase 3 — Repo Prompt CE orchestration (N2 debug)</h2>
+<p class=note>The oracle/editor split, run natively through Repo Prompt CE on-device: a strong planner writes the plan, a cheap open model applies it.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px">
+<div class=kpi><div class=k>Oracle → editor pairing</div><div class=v style="color:var(--pos)">100 / 100</div><div class=d>Oracle <b>gpt-oss-120b</b> planned all 5 bugs exactly; editor <b>gpt-oss-20b</b> (OpenCode agent) applied it on-device → 6/6 hidden + 2/2 visible regression, no signature changes.</div></div>
+<div class=kpi><div class=k>Same editor, N2, unaided</div><div class=v>0 → 50 → 100</div><div class=d>gpt-oss-20b alone: <b>0</b> one-shot, <b>50</b> in the solo agent harness, <b>100</b> with the oracle's plan. Orchestration lifts the cheap editor to a perfect fix.</div></div>
+</div>
+<p class=note style="margin-top:8px">Takeaway: the orchestration win is real and it's the <b>oracle</b> doing the heavy lifting — a strong planner turns a fuzzy bug report into an exact, apply-ready plan, and a 30B-class editor that couldn't touch this task alone applies it perfectly. Note: the open-model editor only wrote files in an <i>interactive</i> RepoPrompt session; the same agent completed headlessly twice without editing, so this arm needs a human at the keyboard for now.</p>
+<h2 style="margin-top:20px">Planner sweep — which oracle writes the best fix?</h2><p class=note>Each model as the Repo Prompt oracle, producing the full N2 fix; graded on the hidden suite. Single run each.</p><table style="max-width:520px"><tr><th>oracle model</th><th>fix score</th><th></th></tr><tr><td class=m>gpt-oss-120b</td><td class=num style="color:var(--pos)">100.0</td><td>✓ correct</td></tr><tr><td class=m>kimi-k2.6</td><td class=num style="color:var(--pos)">100.0</td><td>✓ correct</td></tr><tr><td class=m>deepseek-v4-flash</td><td class=num style="color:var(--pos)">100.0</td><td>✓ correct</td></tr><tr><td class=m>muse-glimmer-30b</td><td class=num style="color:var(--pos)">100.0</td><td>✓ correct</td></tr><tr><td class=m>glm-5.2</td><td class=num style="color:var(--neg)">83.3</td><td>missed a bug</td></tr></table><p class=note style="margin-top:6px">Nearly every planner — <b>including the local Muse Glimmer 30B</b> — produces a fully correct fix. The lone miss is frontier <b>GLM-5.2</b>, which compared the tag name against <code>"#e"</code> instead of <code>"e"</code>: a subtle nostr-specific slip a generic planner makes and a nostr-aware one doesn't.</p>
+</div>
+
+<div class=card>
+<h2>Accuracy vs. cost per run</h2>
+<p class=note>Up = more accurate, left = cheaper. Log cost axis. <span class=sw style="background:var(--series-1)"></span>local-capable (≤24 GB) <span class=sw style="background:var(--series-2)"></span>cloud / bigger-iron.</p>
+<svg viewBox="0 0 760 420" class="chart" role="img" aria-label="Accuracy versus cost per run">
+<text x="46" y="380.0" class="ax" text-anchor="end">0</text><line x1="54" y1="376.0" x2="640" y2="376.0" class="grid"/><text x="46" y="290.0" class="ax" text-anchor="end">25</text><line x1="54" y1="286.0" x2="640" y2="286.0" class="grid"/><text x="46" y="200.0" class="ax" text-anchor="end">50</text><line x1="54" y1="196.0" x2="640" y2="196.0" class="grid"/><text x="46" y="110.0" class="ax" text-anchor="end">75</text><line x1="54" y1="106.0" x2="640" y2="106.0" class="grid"/><text x="46" y="20.0" class="ax" text-anchor="end">100</text><line x1="54" y1="16.0" x2="640" y2="16.0" class="grid"/><text x="54.0" y="392" class="ax" text-anchor="middle">$0.0001</text><line x1="54.0" y1="16" x2="54.0" y2="376" class="grid"/><text x="249.3" y="392" class="ax" text-anchor="middle">$0.001</text><line x1="249.3" y1="16" x2="249.3" y2="376" class="grid"/><text x="444.7" y="392" class="ax" text-anchor="middle">$0.01</text><line x1="444.7" y1="16" x2="444.7" y2="376" class="grid"/><text x="640.0" y="392" class="ax" text-anchor="middle">$0.1</text><line x1="640.0" y1="16" x2="640.0" y2="376" class="grid"/>
+<text x="54" y="414" class="axt">cost per run (USD, log)  →</text>
+<text transform="translate(14,106) rotate(-90)" class="axt">mean accuracy →</text>
+<g class="dot"><circle cx="530.9" cy="45.9" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>kimi-k3
+mean 91.7  ·  $0.0276/run</title></circle>
+  <text x="539.9" y="49.9" class="sl">kimi-k3</text></g><g class="dot"><circle cx="577.2" cy="47.3" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>kimi-k2.6
+mean 91.3  ·  $0.0477/run</title></circle>
+  <text x="586.2" y="51.3" class="sl">kimi-k2.6</text></g><g class="dot"><circle cx="292.7" cy="68.6" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>deepseek-v4-flash
+mean 85.4  ·  $0.0017/run</title></circle>
+  <text x="301.7" y="72.6" class="sl">deepseek-v4-flash</text></g><g class="dot"><circle cx="473.8" cy="71.1" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>deepseek-v4-pro
+mean 84.7  ·  $0.0141/run</title></circle>
+  <text x="482.8" y="75.1" class="sl">deepseek-v4-pro</text></g><g class="dot"><circle cx="466.7" cy="76.1" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>glm-5.2
+mean 83.3  ·  $0.0130/run</title></circle>
+  <text x="475.7" y="80.1" class="sl">glm-5.2</text></g><g class="dot"><circle cx="387.2" cy="89.8" r="6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"><title>gemma-4-31b-it
+mean 79.5  ·  $0.0051/run</title></circle>
+  <text x="396.2" y="93.8" class="sl">gemma-4-31b-it</text></g><g class="dot"><circle cx="478.4" cy="106.0" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>qwen3.5-397b-a17b
+mean 75.0  ·  $0.0149/run</title></circle>
+  <text x="487.4" y="110.0" class="sl">qwen3.5-397b-a17b</text></g><g class="dot"><circle cx="446.4" cy="125.8" r="6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"><title>qwen3.6-35b-a3b
+mean 69.5  ·  $0.0102/run</title></circle>
+  <text x="455.4" y="129.8" class="sl">qwen3.6-35b-a3b</text></g><g class="dot"><circle cx="343.6" cy="151.4" r="6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"><title>muse-glimmer-30b
+mean 62.4  ·  $0.0030/run</title></circle>
+  <text x="352.6" y="155.4" class="sl">muse-glimmer-30b</text></g><g class="dot"><circle cx="206.0" cy="171.9" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>gpt-oss-120b
+mean 56.7  ·  $0.0006/run</title></circle>
+  <text x="215.0" y="175.9" class="sl">gpt-oss-120b</text></g><g class="dot"><circle cx="155.1" cy="256.1" r="6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"><title>gpt-oss-20b
+mean 33.3  ·  $0.0003/run</title></circle>
+  <text x="164.1" y="260.1" class="sl">gpt-oss-20b</text></g><g class="dot"><circle cx="214.9" cy="282.8" r="6" fill="var(--series-2)" stroke="var(--surface-1)" stroke-width="2"><title>llama-3.3-70b-instruct
+mean 25.9  ·  $0.0007/run</title></circle>
+  <text x="223.9" y="286.8" class="sl">llama-3.3-70b-instruct</text></g></svg>
+</div>
+
+<div class=card>
+<h2>Full results</h2>
+<p class=note>Click a header to sort. Task columns shaded by score (darker = higher). <b>sens</b> = prompt sensitivity (T2 − T1): high positive = needs the engineered prompt; negative = the terse prompt worked better. <b>−n</b> = cells dropped (empty completion; see notes).</p>
+<div class=tablewrap>
+<table id=t>
+<thead><tr>
+<th data-c=0 data-t=s>model</th><th data-c=1 data-t=s>runs on</th>
+<th data-c=2>acc</th><th data-c=3>nostr</th><th data-c=4>sec</th>
+<th data-c=5>N1 impl</th><th data-c=6>N2 debug</th><th data-c=7>S1 audit</th><th data-c=8>S2 nostr-sec</th>
+<th data-c=9>T1</th><th data-c=10>T2</th><th data-c=11>sens</th><th data-c=12>cost</th><th data-c=13>pts/$</th><th data-c=14>drop</th>
+</tr></thead>
+<tbody><tr><td class="m">kimi-k3</td><td>cloud</td><td class="num strong">91.7</td><td class="num">90.3</td><td class="num">91.7</td><td class="num" style="background:rgb(60,173,134)">83.3</td><td class="num" style="background:rgb(25,158,112)">100.0</td><td class="num" style="background:rgb(34,162,117)">95.8</td><td class="num" style="background:rgb(51,169,128)">87.5</td><td class="num">94.8</td><td class="num">88.6</td><td class="num neg">-6.2</td><td class="num">$0.6629</td><td class="num">3,320</td><td class="miss"></td></tr><tr><td class="m">kimi-k2.6</td><td>cloud</td><td class="num strong">91.3</td><td class="num">89.7</td><td class="num">87.0</td><td class="num" style="background:rgb(43,166,123)">91.4</td><td class="num" style="background:rgb(25,158,112)">100.0</td><td class="num" style="background:rgb(33,161,117)">96.1</td><td class="num" style="background:rgb(71,178,141)">77.8</td><td class="num">90.0</td><td class="num">92.8</td><td class="num pos">+2.8</td><td class="num">$1.0966</td><td class="num">1,915</td><td class="miss">−1</td></tr><tr><td class="m">deepseek-v4-flash</td><td>cloud</td><td class="num strong">85.4</td><td class="num">83.8</td><td class="num">83.6</td><td class="num" style="background:rgb(45,166,124)">90.5</td><td class="num" style="background:rgb(60,173,134)">83.3</td><td class="num" style="background:rgb(47,167,125)">89.6</td><td class="num" style="background:rgb(72,178,141)">77.5</td><td class="num">84.6</td><td class="num">86.1</td><td class="num pos">+1.5</td><td class="num">$0.0367</td><td class="num">51,193</td><td class="miss">−2</td></tr><tr><td class="m">deepseek-v4-pro</td><td>cloud</td><td class="num strong">84.7</td><td class="num">83.7</td><td class="num">84.2</td><td class="num" style="background:rgb(70,177,140)">78.6</td><td class="num" style="background:rgb(42,165,123)">91.7</td><td class="num" style="background:rgb(51,169,128)">87.5</td><td class="num" style="background:rgb(65,175,137)">80.9</td><td class="num">79.2</td><td class="num">90.1</td><td class="num pos">+10.9</td><td class="num">$0.3382</td><td class="num">6,011</td><td class="miss"></td></tr><tr><td class="m">glm-5.2</td><td>cloud</td><td class="num strong">83.3</td><td class="num">79.0</td><td class="num">83.3</td><td class="num" style="background:rgb(95,187,155)">66.7</td><td class="num" style="background:rgb(25,158,112)">100.0</td><td class="num" style="background:rgb(33,161,117)">96.3</td><td class="num" style="background:rgb(87,184,150)">70.2</td><td class="num">81.0</td><td class="num">85.5</td><td class="num pos">+4.5</td><td class="num">$0.311</td><td class="num">6,428</td><td class="miss"></td></tr><tr><td class="m">gemma-4-31b-it</td><td>▪ 24GB</td><td class="num strong">79.5</td><td class="num">72.0</td><td class="num">86.4</td><td class="num" style="background:rgb(115,196,167)">57.1</td><td class="num" style="background:rgb(89,185,151)">69.4</td><td class="num" style="background:rgb(34,162,117)">95.8</td><td class="num" style="background:rgb(73,178,142)">77.0</td><td class="num">75.2</td><td class="num">84.3</td><td class="num pos">+9.1</td><td class="num">$0.0965</td><td class="num">15,653</td><td class="miss">−4</td></tr><tr><td class="m">qwen3.5-397b-a17b</td><td>cloud</td><td class="num strong">75.0</td><td class="num">68.7</td><td class="num">84.9</td><td class="num" style="background:rgb(115,196,167)">57.1</td><td class="num" style="background:rgb(74,179,142)">76.7</td><td class="num" style="background:rgb(35,162,118)">95.0</td><td class="num" style="background:rgb(78,180,145)">74.7</td><td class="num">71.7</td><td class="num">78.0</td><td class="num pos">+6.3</td><td class="num">$0.3126</td><td class="num">5,038</td><td class="miss">−3</td></tr><tr><td class="m">qwen3.6-35b-a3b</td><td>▪ 24GB</td><td class="num strong">69.5</td><td class="num">60.0</td><td class="num">90.9</td><td class="num" style="background:rgb(132,203,178)">48.8</td><td class="num" style="background:rgb(135,204,180)">47.2</td><td class="num" style="background:rgb(29,160,115)">97.9</td><td class="num" style="background:rgb(58,172,133)">84.0</td><td class="num">68.4</td><td class="num">70.5</td><td class="num pos">+2.1</td><td class="num">$0.245</td><td class="num">6,808</td><td class="miss"></td></tr><tr><td class="m">muse-glimmer-30b</td><td>▪ 24GB</td><td class="num strong">62.4</td><td class="num">51.2</td><td class="num">88.0</td><td class="num" style="background:rgb(219,240,232)">7.1</td><td class="num" style="background:rgb(95,187,155)">66.7</td><td class="num" style="background:rgb(33,161,117)">96.1</td><td class="num" style="background:rgb(67,176,138)">79.9</td><td class="num">52.3</td><td class="num">72.6</td><td class="num pos">+20.3</td><td class="num">$0.0729</td><td class="num">20,543</td><td class="miss"></td></tr><tr><td class="m">gpt-oss-120b</td><td>○ 96GB</td><td class="num strong">56.7</td><td class="num">45.6</td><td class="num">84.2</td><td class="num" style="background:rgb(164,217,198)">33.3</td><td class="num" style="background:rgb(182,224,209)">25.0</td><td class="num" style="background:rgb(46,167,125)">89.8</td><td class="num" style="background:rgb(70,177,140)">78.5</td><td class="num">64.8</td><td class="num">48.5</td><td class="num neg">-16.3</td><td class="num">$0.0144</td><td class="num">94,500</td><td class="miss"></td></tr><tr><td class="m">gpt-oss-20b</td><td>▪ 16GB</td><td class="num strong">33.3</td><td class="num">16.5</td><td class="num">62.5</td><td class="num" style="background:rgb(217,239,230)">8.3</td><td class="num" style="background:rgb(234,246,241)">0.0</td><td class="num" style="background:rgb(59,172,133)">83.8</td><td class="num" style="background:rgb(148,210,188)">41.2</td><td class="num">30.5</td><td class="num">36.1</td><td class="num pos">+5.6</td><td class="num">$0.0079</td><td class="num">101,165</td><td class="miss"></td></tr><tr><td class="m">llama-3.3-70b-instruct</td><td>○ 48GB</td><td class="num strong">25.9</td><td class="num">17.7</td><td class="num">44.0</td><td class="num" style="background:rgb(219,240,232)">7.1</td><td class="num" style="background:rgb(217,239,230)">8.3</td><td class="num" style="background:rgb(129,202,176)">50.4</td><td class="num" style="background:rgb(155,213,192)">37.6</td><td class="num">25.4</td><td class="num">26.4</td><td class="num pos">+1.0</td><td class="num">$0.016</td><td class="num">38,850</td><td class="miss"></td></tr></tbody>
+</table>
+</div>
+</div>
+
+<p class=foot>Method: each cell is one completion, temperature 0.2, graded by a hidden vitest suite (N1/N2) or a recall×precision findings scorer (S1/S2). Median of 3 reps; whiskers on the bar chart show the min–max spread across reps. Treat gaps ≤5 pts as ties. Reasoning models were given a 30k-token budget with a 15k reasoning cap; kimi-k2.6 ignored the cap on the long N1-T2 prompt and is missing that one cell. Local flag = fits ≤24 GB VRAM per the run matrix. Costs are OpenRouter-reported per request.</p>
+</div>
+<script>
+const tb=document.querySelector('#t tbody');
+document.querySelectorAll('#t th').forEach(th=>th.onclick=()=>{
+ const c=+th.dataset.c,txt=th.dataset.t==='s';let d=th._d=!th._d;
+ [...tb.rows].sort((a,b)=>{let x=a.cells[c].innerText.replace(/[$,%+]/g,'')||'-9e9',y=b.cells[c].innerText.replace(/[$,%+]/g,'')||'-9e9';
+   return txt?(d?x.localeCompare(y):y.localeCompare(x)):(d?(+x)-(+y):(+y)-(+x));}).forEach(r=>tb.appendChild(r));
+});
+</script>
+</body></html>
