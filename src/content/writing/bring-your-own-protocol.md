@@ -22,7 +22,7 @@ at 4-bit. It runs on **one** consumer GPU. Every benchmark thread within the
 hour was the usual leaderboard confetti: MMLU this, SWE-bench that.
 
 I didn't care about any of it. I had one question, and it's the same question
-from [last month's piece](/running-the-frontier-at-home) about self-hosting the
+from [last month's piece](running-the-frontier-at-home) about self-hosting the
 open frontier, just pointed at a specific model and a specific job: *can this
 thing do my work, on my hardware?* My work is nostr. My hardware is a
 thousand-dollar box with two pensioned-off Tesla P40s in it. So instead of
