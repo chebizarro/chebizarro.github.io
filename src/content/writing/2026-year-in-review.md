@@ -1,6 +1,6 @@
 ---
 title: "2026 - a year in review"
-description: "Part one of a series on Nostrc, vibe-coding, and finding out where the machines break"
+description: "What I did with my spare time and tokens in 2026"
 date: "2026-12-30"
 tags: ["nostr", "GNOME", "vibe-coding", "llm", "2026", "agents", "Nostr4", "Budabit"]
 heroImage: "/images/exec-a6c60784-3b24-4283-bf19-018c67b13116.png"
